@@ -166,6 +166,8 @@ class TestEndpoints {
 
   late final _ActionEndpoint action;
 
+  late final _AiEndpoint ai;
+
   late final _HomeEndpoint home;
 
   late final _RewardsEndpoint rewards;
@@ -191,6 +193,10 @@ class _InternalTestEndpoints extends TestEndpoints
       serializationManager,
     );
     action = _ActionEndpoint(
+      endpoints,
+      serializationManager,
+    );
+    ai = _AiEndpoint(
       endpoints,
       serializationManager,
     );
@@ -750,6 +756,48 @@ class _ActionEndpoint {
                   _localCallContext.arguments,
                 )
                 as _ida.Future<bool>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+}
+
+class _AiEndpoint {
+  _AiEndpoint(
+    this._endpointDispatch,
+    this._serializationManager,
+  );
+
+  final _is.EndpointDispatch _endpointDispatch;
+
+  final _is.SerializationManager _serializationManager;
+
+  _ida.Future<String> classifyWaste(
+    _ist.TestSessionBuilder sessionBuilder,
+    String base64Image,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'ai',
+            method: 'classifyWaste',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'ai',
+          methodName: 'classifyWaste',
+          parameters: _ist.testObjectToJson({'base64Image': base64Image}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<String>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();

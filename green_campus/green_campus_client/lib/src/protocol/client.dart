@@ -405,6 +405,21 @@ class EndpointAction extends _isc.EndpointRef {
 }
 
 /// {@category Endpoint}
+class EndpointAi extends _isc.EndpointRef {
+  EndpointAi(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'ai';
+
+  _ida.Future<String> classifyWaste(String base64Image) =>
+      caller.callServerEndpoint<String>(
+        'ai',
+        'classifyWaste',
+        {'base64Image': base64Image},
+      );
+}
+
+/// {@category Endpoint}
 class EndpointHome extends _isc.EndpointRef {
   EndpointHome(_isc.EndpointCaller caller) : super(caller);
 
@@ -587,6 +602,8 @@ class Client extends _isc.ServerpodClientShared {
 
   late final EndpointAction action = EndpointAction(this);
 
+  late final EndpointAi ai = EndpointAi(this);
+
   late final EndpointHome home = EndpointHome(this);
 
   late final EndpointRewards rewards = EndpointRewards(this);
@@ -602,6 +619,7 @@ class Client extends _isc.ServerpodClientShared {
     'emailIdp': emailIdp,
     'jwtRefresh': jwtRefresh,
     'action': action,
+    'ai': ai,
     'home': home,
     'rewards': rewards,
     'user': user,

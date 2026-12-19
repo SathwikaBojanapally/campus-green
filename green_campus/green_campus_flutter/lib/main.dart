@@ -4,6 +4,7 @@ import 'client.dart';
 import 'config.dart';
 import 'screens/onboarding_screen.dart';
 import 'screens/home_screen.dart';
+import 'screens/scan_screen.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -42,7 +43,6 @@ class _AuthGateState extends State<AuthGate> {
   bool _isAdmin = false;
   int _currentIndex = 0;
 
-  // For testing / demo login without real Google OAuth popup if not configured yet
   final TextEditingController _emailController = TextEditingController(text: 'sathwikabojanapally@gmail.com');
   final TextEditingController _nameController = TextEditingController(text: 'Sathwika Bojanapally');
 
@@ -168,26 +168,9 @@ class _AuthGateState extends State<AuthGate> {
         onNavigateRewards: () => setState(() => _currentIndex = 3),
       );
     } else if (_currentIndex == 1) {
-      return Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            const Icon(Icons.camera_alt, size: 64, color: Colors.green),
-            const SizedBox(height: 16),
-            const Text('Scan Waste Action', style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
-            const SizedBox(height: 8),
-            const Text('Capture waste photo, AI classification & second proof photo.'),
-            const SizedBox(height: 24),
-            ElevatedButton(
-              style: ElevatedButton.styleFrom(backgroundColor: Colors.green, foregroundColor: Colors.white),
-              onPressed: () {
-                ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Waste scan action submitted successfully! +5 points')));
-                _loadInitialData();
-              },
-              child: const Text('Simulate Waste Scan (+5 pts)'),
-            ),
-          ],
-        ),
+      return ScanScreen(
+        user: _currentUser!,
+        onActionComplete: _loadInitialData,
       );
     } else if (_currentIndex == 2) {
       return const Center(child: Text('Carpool Rides & Sharing', style: TextStyle(fontSize: 20)));

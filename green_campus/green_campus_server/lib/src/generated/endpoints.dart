@@ -18,6 +18,7 @@ import 'package:serverpod_auth_idp_server/serverpod_auth_idp_server.dart'
 import '../auth/email_idp_endpoint.dart' as _iuc1hd5t;
 import '../auth/jwt_refresh_endpoint.dart' as _inwq3ztq;
 import '../endpoints/action_endpoint.dart' as _ijw7ga6v;
+import '../endpoints/ai_endpoint.dart' as _igsjf4zh;
 import '../endpoints/home_endpoint.dart' as _irvjcuq7;
 import '../endpoints/rewards_endpoint.dart' as _i8yqs4fz;
 import '../endpoints/user_endpoint.dart' as _iymy5306;
@@ -52,6 +53,12 @@ class Endpoints extends _is.EndpointDispatch {
         ..initialize(
           server,
           'action',
+          null,
+        ),
+      'ai': _igsjf4zh.AiEndpoint()
+        ..initialize(
+          server,
+          'ai',
           null,
         ),
       'home': _irvjcuq7.HomeEndpoint()
@@ -467,6 +474,31 @@ class Endpoints extends _is.EndpointDispatch {
                     session,
                     params['adminEmail'],
                     params['actionId'],
+                  ),
+        ),
+      },
+    );
+    connectors['ai'] = _is.EndpointConnector(
+      name: 'ai',
+      endpoint: endpoints['ai']!,
+      methodConnectors: {
+        'classifyWaste': _is.MethodConnector(
+          name: 'classifyWaste',
+          params: {
+            'base64Image': _is.ParameterDescription(
+              name: 'base64Image',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['ai'] as _igsjf4zh.AiEndpoint).classifyWaste(
+                    session,
+                    params['base64Image'],
                   ),
         ),
       },

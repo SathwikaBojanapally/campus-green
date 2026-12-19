@@ -16,6 +16,8 @@ jwtRefresh:
 action:
   - addAction:
   - flagAction:
+ai:
+  - classifyWaste:
 home:
   - getStats:
   - getTopStudents:
