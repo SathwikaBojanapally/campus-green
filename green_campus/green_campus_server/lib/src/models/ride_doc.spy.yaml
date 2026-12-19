@@ -1,0 +1,19 @@
+class: RideDoc
+table: ride_doc
+fields:
+  driverId: String
+  driverName: String
+  fromId: String
+  toId: String
+  departAt: DateTime
+  seatsTotal: int
+  seatsLeft: int
+  ridersJson: String
+  status: String
+  confirmationsJson: String
+  awardedJson: String
+  distanceKm: double
+  co2PerRider: double
+  meetingPlace: String
+  vehicleNumber: String
+  createdAt: DateTime

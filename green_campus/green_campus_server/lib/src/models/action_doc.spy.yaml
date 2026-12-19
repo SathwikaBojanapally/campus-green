@@ -1,0 +1,14 @@
+class: ActionDoc
+table: action_doc
+fields:
+  userId: String
+  userName: String
+  actionType: String
+  co2Saved: double
+  points: int
+  proofPhotoUrl: String
+  status: String
+  createdAt: DateTime
+  bin: String?
+  detail: String?
+  flaggedAt: DateTime?

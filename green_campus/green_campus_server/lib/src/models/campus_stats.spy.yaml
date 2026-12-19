@@ -1,0 +1,7 @@
+class: CampusStats
+table: campus_stats
+fields:
+  totalCo2: double
+  totalActions: int
+  carpoolCo2: double
+  wetWastePotentialCo2: double

@@ -1,0 +1,32 @@
+emailIdp:
+  - startOtpLogin:
+  - verifyOtpLoginCode:
+  - finishOtpLogin:
+  - finishOtpRegistration:
+  - login:
+  - startRegistration:
+  - verifyRegistrationCode:
+  - finishRegistration:
+  - startPasswordReset:
+  - verifyPasswordResetCode:
+  - finishPasswordReset:
+  - hasAccount:
+jwtRefresh:
+  - refreshAccessToken:
+action:
+  - addAction:
+  - flagAction:
+home:
+  - getStats:
+  - getTopStudents:
+rewards:
+  - redeemPerk:
+  - getMyRedemptions:
+  - hideRedemption:
+  - adminMarkUsed:
+user:
+  - getOrCreateUser:
+  - updateProfile:
+  - isAdmin:
+greeting:
+  - hello:

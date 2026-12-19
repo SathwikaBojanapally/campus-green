@@ -1,0 +1,16 @@
+class: RedemptionDoc
+table: redemption_doc
+fields:
+  userId: String
+  userName: String
+  perkId: String
+  perkName: String
+  pointsCost: int
+  code: String
+  status: String
+  hidden: bool
+  createdAt: DateTime
+indexes:
+  redemption_code_idx:
+    fields: code
+    unique: true

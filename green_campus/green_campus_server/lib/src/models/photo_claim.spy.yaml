@@ -1,0 +1,10 @@
+class: PhotoClaim
+table: photo_claim
+fields:
+  photoHash: String
+  userId: String
+  createdAt: DateTime
+indexes:
+  photo_claim_hash_idx:
+    fields: photoHash
+    unique: true

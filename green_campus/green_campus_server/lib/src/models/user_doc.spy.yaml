@@ -1,0 +1,17 @@
+class: UserDoc
+table: user_doc
+fields:
+  email: String
+  name: String
+  photoUrl: String
+  department: String
+  year: String
+  lifetimePoints: int
+  lifetimeCo2: double
+  pointsSpent: int
+  createdAt: DateTime
+  onboarded: bool
+indexes:
+  user_email_idx:
+    fields: email
+    unique: true
