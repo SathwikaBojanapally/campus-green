@@ -5,6 +5,8 @@ import 'config.dart';
 import 'screens/onboarding_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/scan_screen.dart';
+import 'screens/carpool_screen.dart';
+import 'screens/admin_screen.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -173,7 +175,7 @@ class _AuthGateState extends State<AuthGate> {
         onActionComplete: _loadInitialData,
       );
     } else if (_currentIndex == 2) {
-      return const Center(child: Text('Carpool Rides & Sharing', style: TextStyle(fontSize: 20)));
+      return CarpoolScreen(user: _currentUser!);
     } else if (_currentIndex == 3) {
       return Center(
         child: Padding(
@@ -216,7 +218,7 @@ class _AuthGateState extends State<AuthGate> {
         ),
       );
     } else if (_isAdmin && _currentIndex == 4) {
-      return const Center(child: Text('Admin Dashboard & Submissions', style: TextStyle(fontSize: 20)));
+      return AdminScreen(user: _currentUser!);
     }
     return const SizedBox.shrink();
   }

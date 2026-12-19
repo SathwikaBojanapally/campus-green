@@ -18,6 +18,7 @@ import 'package:green_campus_client/src/protocol/greetings/greeting.dart'
     as _ii7yhx2j;
 import 'package:green_campus_client/src/protocol/redemption_doc.dart'
     as _i5bc0chp;
+import 'package:green_campus_client/src/protocol/ride_doc.dart' as _izj065pc;
 import 'package:green_campus_client/src/protocol/user_doc.dart' as _iklyqoll;
 import 'package:http/http.dart' as _i85jenna;
 import 'package:serverpod_auth_core_client/serverpod_auth_core_client.dart'
@@ -405,6 +406,30 @@ class EndpointAction extends _isc.EndpointRef {
 }
 
 /// {@category Endpoint}
+class EndpointAdmin extends _isc.EndpointRef {
+  EndpointAdmin(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'admin';
+
+  _ida.Future<List<_i0dglyu2.ActionDoc>> getRecentSubmissions(
+    String adminEmail,
+  ) => caller.callServerEndpoint<List<_i0dglyu2.ActionDoc>>(
+    'admin',
+    'getRecentSubmissions',
+    {'adminEmail': adminEmail},
+  );
+
+  _ida.Future<List<_i5bc0chp.RedemptionDoc>> getAllRedemptions(
+    String adminEmail,
+  ) => caller.callServerEndpoint<List<_i5bc0chp.RedemptionDoc>>(
+    'admin',
+    'getAllRedemptions',
+    {'adminEmail': adminEmail},
+  );
+}
+
+/// {@category Endpoint}
 class EndpointAi extends _isc.EndpointRef {
   EndpointAi(_isc.EndpointCaller caller) : super(caller);
 
@@ -416,6 +441,51 @@ class EndpointAi extends _isc.EndpointRef {
         'ai',
         'classifyWaste',
         {'base64Image': base64Image},
+      );
+}
+
+/// {@category Endpoint}
+class EndpointCarpool extends _isc.EndpointRef {
+  EndpointCarpool(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'carpool';
+
+  _ida.Future<_izj065pc.RideDoc?> postRide(
+    int driverId,
+    String driverName,
+    String fromId,
+    String toId,
+    double fromLat,
+    double fromLon,
+    double toLat,
+    double toLon,
+    int seatsTotal,
+    String? meetingPlace,
+    String? vehicleNumber,
+  ) => caller.callServerEndpoint<_izj065pc.RideDoc?>(
+    'carpool',
+    'postRide',
+    {
+      'driverId': driverId,
+      'driverName': driverName,
+      'fromId': fromId,
+      'toId': toId,
+      'fromLat': fromLat,
+      'fromLon': fromLon,
+      'toLat': toLat,
+      'toLon': toLon,
+      'seatsTotal': seatsTotal,
+      'meetingPlace': meetingPlace,
+      'vehicleNumber': vehicleNumber,
+    },
+  );
+
+  _ida.Future<List<_izj065pc.RideDoc>> getOpenRides() =>
+      caller.callServerEndpoint<List<_izj065pc.RideDoc>>(
+        'carpool',
+        'getOpenRides',
+        {},
       );
 }
 
@@ -602,7 +672,11 @@ class Client extends _isc.ServerpodClientShared {
 
   late final EndpointAction action = EndpointAction(this);
 
+  late final EndpointAdmin admin = EndpointAdmin(this);
+
   late final EndpointAi ai = EndpointAi(this);
+
+  late final EndpointCarpool carpool = EndpointCarpool(this);
 
   late final EndpointHome home = EndpointHome(this);
 
@@ -619,7 +693,9 @@ class Client extends _isc.ServerpodClientShared {
     'emailIdp': emailIdp,
     'jwtRefresh': jwtRefresh,
     'action': action,
+    'admin': admin,
     'ai': ai,
+    'carpool': carpool,
     'home': home,
     'rewards': rewards,
     'user': user,

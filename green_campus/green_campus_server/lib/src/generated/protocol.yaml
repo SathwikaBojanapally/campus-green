@@ -16,8 +16,14 @@ jwtRefresh:
 action:
   - addAction:
   - flagAction:
+admin:
+  - getRecentSubmissions:
+  - getAllRedemptions:
 ai:
   - classifyWaste:
+carpool:
+  - postRide:
+  - getOpenRides:
 home:
   - getStats:
   - getTopStudents:

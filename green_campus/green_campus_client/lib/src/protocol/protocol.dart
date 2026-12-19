@@ -11,8 +11,10 @@
 // ignore_for_file: dead_code, unnecessary_type_check
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
+import 'package:green_campus_client/src/protocol/action_doc.dart' as _i0dglyu2;
 import 'package:green_campus_client/src/protocol/redemption_doc.dart'
     as _i5bc0chp;
+import 'package:green_campus_client/src/protocol/ride_doc.dart' as _izj065pc;
 import 'package:green_campus_client/src/protocol/user_doc.dart' as _iklyqoll;
 import 'package:serverpod_auth_core_client/serverpod_auth_core_client.dart'
     as _iacc;
@@ -62,8 +64,10 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_i5gn949l.RedemptionDoc?>,
           _isc.getType<_imdnfi0s.RideDoc?>,
           _isc.getType<_iowc125v.UserDoc?>,
-          _isc.getType<List<_iklyqoll.UserDoc>>,
+          _isc.getType<List<_i0dglyu2.ActionDoc>>,
           _isc.getType<List<_i5bc0chp.RedemptionDoc>>,
+          _isc.getType<List<_izj065pc.RideDoc>>,
+          _isc.getType<List<_iklyqoll.UserDoc>>,
         ],
         modules: const [
           _iaic.Protocol.new,
@@ -147,15 +151,27 @@ class Protocol extends _isc.SerializationManager
     if (t == _isc.getType<_iowc125v.UserDoc?>()) {
       return (data != null ? _iowc125v.UserDoc.fromJson(data) : null) as T;
     }
-    if (t == List<_iklyqoll.UserDoc>) {
+    if (t == List<_i0dglyu2.ActionDoc>) {
       return (data as List)
-              .map((e) => deserialize<_iklyqoll.UserDoc>(e))
+              .map((e) => deserialize<_i0dglyu2.ActionDoc>(e))
               .toList()
           as T;
     }
     if (t == List<_i5bc0chp.RedemptionDoc>) {
       return (data as List)
               .map((e) => deserialize<_i5bc0chp.RedemptionDoc>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_izj065pc.RideDoc>) {
+      return (data as List)
+              .map((e) => deserialize<_izj065pc.RideDoc>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_iklyqoll.UserDoc>) {
+      return (data as List)
+              .map((e) => deserialize<_iklyqoll.UserDoc>(e))
               .toList()
           as T;
     }

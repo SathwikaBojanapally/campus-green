@@ -20,6 +20,7 @@ import 'package:green_campus_server/src/generated/greetings/greeting.dart'
     as _iq91dxjm;
 import 'package:green_campus_server/src/generated/redemption_doc.dart'
     as _iue5ge3z;
+import 'package:green_campus_server/src/generated/ride_doc.dart' as _ivwq4pf7;
 import 'package:green_campus_server/src/generated/user_doc.dart' as _ibzz3hfr;
 import 'package:serverpod/serverpod.dart' as _is;
 import 'package:serverpod_auth_core_server/serverpod_auth_core_server.dart'
@@ -166,7 +167,11 @@ class TestEndpoints {
 
   late final _ActionEndpoint action;
 
+  late final _AdminEndpoint admin;
+
   late final _AiEndpoint ai;
+
+  late final _CarpoolEndpoint carpool;
 
   late final _HomeEndpoint home;
 
@@ -196,7 +201,15 @@ class _InternalTestEndpoints extends TestEndpoints
       endpoints,
       serializationManager,
     );
+    admin = _AdminEndpoint(
+      endpoints,
+      serializationManager,
+    );
     ai = _AiEndpoint(
+      endpoints,
+      serializationManager,
+    );
+    carpool = _CarpoolEndpoint(
       endpoints,
       serializationManager,
     );
@@ -764,6 +777,79 @@ class _ActionEndpoint {
   }
 }
 
+class _AdminEndpoint {
+  _AdminEndpoint(
+    this._endpointDispatch,
+    this._serializationManager,
+  );
+
+  final _is.EndpointDispatch _endpointDispatch;
+
+  final _is.SerializationManager _serializationManager;
+
+  _ida.Future<List<_ic0mebm8.ActionDoc>> getRecentSubmissions(
+    _ist.TestSessionBuilder sessionBuilder,
+    String adminEmail,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'admin',
+            method: 'getRecentSubmissions',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'admin',
+          methodName: 'getRecentSubmissions',
+          parameters: _ist.testObjectToJson({'adminEmail': adminEmail}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<List<_ic0mebm8.ActionDoc>>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<List<_iue5ge3z.RedemptionDoc>> getAllRedemptions(
+    _ist.TestSessionBuilder sessionBuilder,
+    String adminEmail,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'admin',
+            method: 'getAllRedemptions',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'admin',
+          methodName: 'getAllRedemptions',
+          parameters: _ist.testObjectToJson({'adminEmail': adminEmail}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<List<_iue5ge3z.RedemptionDoc>>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+}
+
 class _AiEndpoint {
   _AiEndpoint(
     this._endpointDispatch,
@@ -798,6 +884,100 @@ class _AiEndpoint {
                   _localCallContext.arguments,
                 )
                 as _ida.Future<String>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+}
+
+class _CarpoolEndpoint {
+  _CarpoolEndpoint(
+    this._endpointDispatch,
+    this._serializationManager,
+  );
+
+  final _is.EndpointDispatch _endpointDispatch;
+
+  final _is.SerializationManager _serializationManager;
+
+  _ida.Future<_ivwq4pf7.RideDoc?> postRide(
+    _ist.TestSessionBuilder sessionBuilder,
+    int driverId,
+    String driverName,
+    String fromId,
+    String toId,
+    double fromLat,
+    double fromLon,
+    double toLat,
+    double toLon,
+    int seatsTotal,
+    String? meetingPlace,
+    String? vehicleNumber,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'carpool',
+            method: 'postRide',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'carpool',
+          methodName: 'postRide',
+          parameters: _ist.testObjectToJson({
+            'driverId': driverId,
+            'driverName': driverName,
+            'fromId': fromId,
+            'toId': toId,
+            'fromLat': fromLat,
+            'fromLon': fromLon,
+            'toLat': toLat,
+            'toLon': toLon,
+            'seatsTotal': seatsTotal,
+            'meetingPlace': meetingPlace,
+            'vehicleNumber': vehicleNumber,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_ivwq4pf7.RideDoc?>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<List<_ivwq4pf7.RideDoc>> getOpenRides(
+    _ist.TestSessionBuilder sessionBuilder,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'carpool',
+            method: 'getOpenRides',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'carpool',
+          methodName: 'getOpenRides',
+          parameters: _ist.testObjectToJson({}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<List<_ivwq4pf7.RideDoc>>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();

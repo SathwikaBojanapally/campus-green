@@ -18,7 +18,9 @@ import 'package:serverpod_auth_idp_server/serverpod_auth_idp_server.dart'
 import '../auth/email_idp_endpoint.dart' as _iuc1hd5t;
 import '../auth/jwt_refresh_endpoint.dart' as _inwq3ztq;
 import '../endpoints/action_endpoint.dart' as _ijw7ga6v;
+import '../endpoints/admin_endpoint.dart' as _i5t1w2d2;
 import '../endpoints/ai_endpoint.dart' as _igsjf4zh;
+import '../endpoints/carpool_endpoint.dart' as _iuvqi2ij;
 import '../endpoints/home_endpoint.dart' as _irvjcuq7;
 import '../endpoints/rewards_endpoint.dart' as _i8yqs4fz;
 import '../endpoints/user_endpoint.dart' as _iymy5306;
@@ -55,10 +57,22 @@ class Endpoints extends _is.EndpointDispatch {
           'action',
           null,
         ),
+      'admin': _i5t1w2d2.AdminEndpoint()
+        ..initialize(
+          server,
+          'admin',
+          null,
+        ),
       'ai': _igsjf4zh.AiEndpoint()
         ..initialize(
           server,
           'ai',
+          null,
+        ),
+      'carpool': _iuvqi2ij.CarpoolEndpoint()
+        ..initialize(
+          server,
+          'carpool',
           null,
         ),
       'home': _irvjcuq7.HomeEndpoint()
@@ -478,6 +492,50 @@ class Endpoints extends _is.EndpointDispatch {
         ),
       },
     );
+    connectors['admin'] = _is.EndpointConnector(
+      name: 'admin',
+      endpoint: endpoints['admin']!,
+      methodConnectors: {
+        'getRecentSubmissions': _is.MethodConnector(
+          name: 'getRecentSubmissions',
+          params: {
+            'adminEmail': _is.ParameterDescription(
+              name: 'adminEmail',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['admin'] as _i5t1w2d2.AdminEndpoint)
+                  .getRecentSubmissions(
+                    session,
+                    params['adminEmail'],
+                  ),
+        ),
+        'getAllRedemptions': _is.MethodConnector(
+          name: 'getAllRedemptions',
+          params: {
+            'adminEmail': _is.ParameterDescription(
+              name: 'adminEmail',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['admin'] as _i5t1w2d2.AdminEndpoint)
+                  .getAllRedemptions(
+                    session,
+                    params['adminEmail'],
+                  ),
+        ),
+      },
+    );
     connectors['ai'] = _is.EndpointConnector(
       name: 'ai',
       endpoint: endpoints['ai']!,
@@ -500,6 +558,101 @@ class Endpoints extends _is.EndpointDispatch {
                     session,
                     params['base64Image'],
                   ),
+        ),
+      },
+    );
+    connectors['carpool'] = _is.EndpointConnector(
+      name: 'carpool',
+      endpoint: endpoints['carpool']!,
+      methodConnectors: {
+        'postRide': _is.MethodConnector(
+          name: 'postRide',
+          params: {
+            'driverId': _is.ParameterDescription(
+              name: 'driverId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'driverName': _is.ParameterDescription(
+              name: 'driverName',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'fromId': _is.ParameterDescription(
+              name: 'fromId',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'toId': _is.ParameterDescription(
+              name: 'toId',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'fromLat': _is.ParameterDescription(
+              name: 'fromLat',
+              type: _is.getType<double>(),
+              nullable: false,
+            ),
+            'fromLon': _is.ParameterDescription(
+              name: 'fromLon',
+              type: _is.getType<double>(),
+              nullable: false,
+            ),
+            'toLat': _is.ParameterDescription(
+              name: 'toLat',
+              type: _is.getType<double>(),
+              nullable: false,
+            ),
+            'toLon': _is.ParameterDescription(
+              name: 'toLon',
+              type: _is.getType<double>(),
+              nullable: false,
+            ),
+            'seatsTotal': _is.ParameterDescription(
+              name: 'seatsTotal',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'meetingPlace': _is.ParameterDescription(
+              name: 'meetingPlace',
+              type: _is.getType<String?>(),
+              nullable: true,
+            ),
+            'vehicleNumber': _is.ParameterDescription(
+              name: 'vehicleNumber',
+              type: _is.getType<String?>(),
+              nullable: true,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['carpool'] as _iuvqi2ij.CarpoolEndpoint).postRide(
+                    session,
+                    params['driverId'],
+                    params['driverName'],
+                    params['fromId'],
+                    params['toId'],
+                    params['fromLat'],
+                    params['fromLon'],
+                    params['toLat'],
+                    params['toLon'],
+                    params['seatsTotal'],
+                    params['meetingPlace'],
+                    params['vehicleNumber'],
+                  ),
+        ),
+        'getOpenRides': _is.MethodConnector(
+          name: 'getOpenRides',
+          params: {},
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['carpool'] as _iuvqi2ij.CarpoolEndpoint)
+                  .getOpenRides(session),
         ),
       },
     );

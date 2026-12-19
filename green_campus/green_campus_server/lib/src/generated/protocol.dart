@@ -11,8 +11,10 @@
 // ignore_for_file: dead_code, unnecessary_type_check
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
+import 'package:green_campus_server/src/generated/action_doc.dart' as _ic0mebm8;
 import 'package:green_campus_server/src/generated/redemption_doc.dart'
     as _iue5ge3z;
+import 'package:green_campus_server/src/generated/ride_doc.dart' as _ivwq4pf7;
 import 'package:green_campus_server/src/generated/user_doc.dart' as _ibzz3hfr;
 import 'package:serverpod/protocol.dart' as _isp;
 import 'package:serverpod/serverpod.dart' as _is;
@@ -62,8 +64,10 @@ class Protocol extends _is.DatabaseSerializationManager
           _is.getType<_i5gn949l.RedemptionDoc?>,
           _is.getType<_imdnfi0s.RideDoc?>,
           _is.getType<_iowc125v.UserDoc?>,
-          _is.getType<List<_ibzz3hfr.UserDoc>>,
+          _is.getType<List<_ic0mebm8.ActionDoc>>,
           _is.getType<List<_iue5ge3z.RedemptionDoc>>,
+          _is.getType<List<_ivwq4pf7.RideDoc>>,
+          _is.getType<List<_ibzz3hfr.UserDoc>>,
         ],
         modules: const [
           _iais.Protocol.new,
@@ -626,15 +630,27 @@ class Protocol extends _is.DatabaseSerializationManager
     if (t == _is.getType<_iowc125v.UserDoc?>()) {
       return (data != null ? _iowc125v.UserDoc.fromJson(data) : null) as T;
     }
-    if (t == List<_ibzz3hfr.UserDoc>) {
+    if (t == List<_ic0mebm8.ActionDoc>) {
       return (data as List)
-              .map((e) => deserialize<_ibzz3hfr.UserDoc>(e))
+              .map((e) => deserialize<_ic0mebm8.ActionDoc>(e))
               .toList()
           as T;
     }
     if (t == List<_iue5ge3z.RedemptionDoc>) {
       return (data as List)
               .map((e) => deserialize<_iue5ge3z.RedemptionDoc>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_ivwq4pf7.RideDoc>) {
+      return (data as List)
+              .map((e) => deserialize<_ivwq4pf7.RideDoc>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_ibzz3hfr.UserDoc>) {
+      return (data as List)
+              .map((e) => deserialize<_ibzz3hfr.UserDoc>(e))
               .toList()
           as T;
     }
